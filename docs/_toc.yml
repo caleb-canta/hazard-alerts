@@ -1,0 +1,8 @@
+format: jb-book
+root: README
+chapters:
+  - file: notebooks/01_explore_feeds
+  - file: notebooks/02_current_events
+  - file: notebooks/03_five_year_trends
+  - file: notebooks/04_maps
+  - file: docs/CONTRIBUTING

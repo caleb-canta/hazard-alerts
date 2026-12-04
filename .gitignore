@@ -1,0 +1,26 @@
+# secrets
+.env
+
+# data/ is a git-ignored placeholder (raw downloads, logs)
+data/*
+!data/.gitkeep
+
+# emails saved by --dry-run contain addresses
+outputs/emails/
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Jupyter Book
+_build/
+
+# OS
+.DS_Store
+Thumbs.db

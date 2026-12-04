@@ -1,0 +1,12 @@
+# what the script needs (the GitHub Actions run installs only this)
+requests>=2.31
+pandas>=2.0
+numpy>=1.24
+pyarrow>=14
+matplotlib>=3.7
+folium>=0.15
+python-dotenv>=1.0
+# notebooks and tests
+jupyterlab>=4
+ipykernel
+pytest>=7

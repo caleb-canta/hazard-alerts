@@ -1,0 +1,406 @@
+{
+ "gdacs": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.1,
+     -2.3
+    ]
+   },
+   "properties": {
+    "eventtype": "EQ",
+    "eventid": 9000001,
+    "episodeid": 1,
+    "name": "TEST EQ in Democratic Republic of the Congo",
+    "description": "TEST EQ",
+    "alertlevel": "Green",
+    "iscurrent": "false",
+    "country": "Democratic Republic of the Congo",
+    "iso3": "COD",
+    "fromdate": "2026-12-01T10:00:00",
+    "todate": "2026-12-01T10:00:00",
+    "datemodified": "2026-12-01T11:00:00",
+    "affectedcountries": [
+     {
+      "iso2": "",
+      "iso3": "COD",
+      "countryname": "Democratic Republic of the Congo"
+     }
+    ],
+    "severitydata": {
+     "severity": 4.6,
+     "severitytext": "Magnitude 4.6M",
+     "severityunit": "M"
+    },
+    "url": {
+     "report": "https://www.gdacs.org/report.aspx?eventid=9000001&episodeid=1&eventtype=EQ",
+     "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=EQ&eventid=9000001"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.5,
+     -4.2
+    ]
+   },
+   "properties": {
+    "eventtype": "FL",
+    "eventid": 9000002,
+    "episodeid": 4,
+    "name": "TEST FL in Democratic Republic of the Congo",
+    "description": "TEST FL",
+    "alertlevel": "Red",
+    "iscurrent": "true",
+    "country": "Democratic Republic of the Congo",
+    "iso3": "COD",
+    "fromdate": "2026-11-20T01:00:00",
+    "todate": "2026-12-02T01:00:00",
+    "datemodified": "2026-12-03T09:00:00",
+    "affectedcountries": [
+     {
+      "iso2": "",
+      "iso3": "COD",
+      "countryname": "Democratic Republic of the Congo"
+     }
+    ],
+    "severitydata": {
+     "severity": 0.0,
+     "severitytext": "Magnitude 0.0M",
+     "severityunit": "M"
+    },
+    "url": {
+     "report": "https://www.gdacs.org/report.aspx?eventid=9000002&episodeid=3&eventtype=FL",
+     "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=FL&eventid=9000002"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     40.1,
+     2.5
+    ]
+   },
+   "properties": {
+    "eventtype": "DR",
+    "eventid": 9000003,
+    "episodeid": 7,
+    "name": "TEST DR in Somalia",
+    "description": "TEST DR",
+    "alertlevel": "Red",
+    "iscurrent": "false",
+    "country": "Somalia",
+    "iso3": "SOM",
+    "fromdate": "2026-08-01T01:00:00",
+    "todate": "2026-11-30T01:00:00",
+    "datemodified": "2026-11-30T05:00:00",
+    "affectedcountries": [
+     {
+      "iso2": "",
+      "iso3": "SOM",
+      "countryname": "Somalia"
+     }
+    ],
+    "severitydata": {
+     "severity": 0.0,
+     "severitytext": "Magnitude 0.0M",
+     "severityunit": "M"
+    },
+    "url": {
+     "report": "https://www.gdacs.org/report.aspx?eventid=9000003&episodeid=7&eventtype=DR",
+     "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=DR&eventid=9000003"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     48.0,
+     -20.0
+    ]
+   },
+   "properties": {
+    "eventtype": "TC",
+    "eventid": 9000004,
+    "episodeid": 2,
+    "name": "TEST TC in Madagascar",
+    "description": "TEST TC",
+    "alertlevel": "Orange",
+    "iscurrent": "false",
+    "country": "Madagascar",
+    "iso3": "MDG",
+    "fromdate": "2026-11-28T00:00:00",
+    "todate": "2026-12-01T00:00:00",
+    "datemodified": "2026-12-01T06:00:00",
+    "affectedcountries": [
+     {
+      "iso2": "",
+      "iso3": "MDG",
+      "countryname": "Madagascar"
+     }
+    ],
+    "severitydata": {
+     "severity": 0.0,
+     "severitytext": "Magnitude 0.0M",
+     "severityunit": "M"
+    },
+    "url": {
+     "report": "https://www.gdacs.org/report.aspx?eventid=9000004&episodeid=2&eventtype=TC",
+     "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=TC&eventid=9000004"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.25,
+     -1.52
+    ]
+   },
+   "properties": {
+    "eventtype": "VO",
+    "eventid": 9000005,
+    "episodeid": 1,
+    "name": "TEST VO in Democratic Republic of the Congo",
+    "description": "TEST VO",
+    "alertlevel": "Green",
+    "iscurrent": "false",
+    "country": "Democratic Republic of the Congo",
+    "iso3": "COD",
+    "fromdate": "2026-11-25T00:00:00",
+    "todate": "2026-11-25T00:00:00",
+    "datemodified": "2026-11-25T08:00:00",
+    "affectedcountries": [
+     {
+      "iso2": "",
+      "iso3": "COD",
+      "countryname": "Democratic Republic of the Congo"
+     }
+    ],
+    "severitydata": {
+     "severity": 0.0,
+     "severitytext": "Magnitude 0.0M",
+     "severityunit": "M"
+    },
+    "url": {
+     "report": "https://www.gdacs.org/report.aspx?eventid=9000005&episodeid=1&eventtype=VO",
+     "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=VO&eventid=9000005"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     78.61,
+     11.33
+    ]
+   },
+   "properties": {
+    "eventtype": "FL",
+    "eventid": 9000006,
+    "episodeid": 1,
+    "name": "TEST FL in India",
+    "description": "TEST FL",
+    "alertlevel": "Orange",
+    "iscurrent": "false",
+    "country": "India",
+    "iso3": "IND",
+    "fromdate": "2026-11-25T00:00:00",
+    "todate": "2026-11-29T00:00:00",
+    "datemodified": "2026-11-29T00:00:00",
+    "affectedcountries": [
+     {
+      "iso2": "",
+      "iso3": "IND",
+      "countryname": "India"
+     }
+    ],
+    "severitydata": {
+     "severity": 0.0,
+     "severitytext": "Magnitude 0.0M",
+     "severityunit": "M"
+    },
+    "url": {
+     "report": "https://www.gdacs.org/report.aspx?eventid=9000006&episodeid=1&eventtype=FL",
+     "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=FL&eventid=9000006"
+    }
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     147.0,
+     -6.0
+    ]
+   },
+   "properties": {
+    "eventtype": "EQ",
+    "eventid": 9000007,
+    "episodeid": 1,
+    "name": "TEST EQ in Papua New Guinea",
+    "description": "TEST EQ",
+    "alertlevel": "Green",
+    "iscurrent": "false",
+    "country": "Papua New Guinea",
+    "iso3": "PNG",
+    "fromdate": "2026-12-01T00:00:00",
+    "todate": "2026-12-01T00:00:00",
+    "datemodified": "2026-12-01T00:00:00",
+    "affectedcountries": [
+     {
+      "iso2": "",
+      "iso3": "PNG",
+      "countryname": "Papua New Guinea"
+     }
+    ],
+    "severitydata": {
+     "severity": 5.0,
+     "severitytext": "Magnitude 5.0M",
+     "severityunit": "M"
+    },
+    "url": {
+     "report": "https://www.gdacs.org/report.aspx?eventid=9000007&episodeid=1&eventtype=EQ",
+     "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=EQ&eventid=9000007"
+    }
+   }
+  }
+ ],
+ "usgs": [
+  {
+   "type": "Feature",
+   "id": "test0001",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.101,
+     -2.302,
+     10
+    ]
+   },
+   "properties": {
+    "mag": 4.8,
+    "magType": "mb",
+    "place": "15 km SW of Bukavu, Democratic Republic of the Congo",
+    "time": 1796119220000,
+    "updated": 1796126400000,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/test0001",
+    "detail": "",
+    "alert": null,
+    "type": "earthquake",
+    "title": "M 4.8 - 15 km SW of Bukavu, Democratic Republic of the Congo"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "test0002",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.2,
+     -1.8,
+     12
+    ]
+   },
+   "properties": {
+    "mag": 3.1,
+    "magType": "mb",
+    "place": "8 km N of Kigali, Rwanda",
+    "time": 1796169600000,
+    "updated": 1796256000000,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/test0002",
+    "detail": "",
+    "alert": null,
+    "type": "earthquake",
+    "title": "M 3.1 - 8 km N of Kigali, Rwanda"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "test0003",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     140.0,
+     36.0,
+     30
+    ]
+   },
+   "properties": {
+    "mag": 5.5,
+    "magType": "mb",
+    "place": "Honshu, Japan",
+    "time": 1796256000000,
+    "updated": 1796256000000,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/test0003",
+    "detail": "",
+    "alert": null,
+    "type": "earthquake",
+    "title": "M 5.5 - Honshu, Japan"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "test0004",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.3,
+     -6.5,
+     15
+    ]
+   },
+   "properties": {
+    "mag": 4.2,
+    "magType": "mb",
+    "place": "Lake Tanganyika",
+    "time": 1796256000000,
+    "updated": 1796256000000,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/test0004",
+    "detail": "",
+    "alert": null,
+    "type": "earthquake",
+    "title": "M 4.2 - Lake Tanganyika"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "test0005",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.5,
+     -2.6,
+     10
+    ]
+   },
+   "properties": {
+    "mag": 3.4,
+    "magType": "mb",
+    "place": "20 km E of Kirehe, Rwanda",
+    "time": 1796259600000,
+    "updated": 1796259600000,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/test0005",
+    "detail": "",
+    "alert": null,
+    "type": "earthquake",
+    "title": "M 3.4 - 20 km E of Kirehe, Rwanda"
+   }
+  }
+ ]
+}

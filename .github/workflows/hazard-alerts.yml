@@ -1,0 +1,55 @@
+# Runs the pipeline every six hours on GitHub's computers, then commits the
+# updated outputs/ back to the repository (that is how the next run knows
+# what it has already seen).
+#
+# Settings > Secrets and variables > Actions > New repository secret:
+#   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, EMAIL_FROM, EMAIL_TO, CONTACT_EMAIL
+name: hazard-alerts
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"     # 00:17, 06:17, 12:17, 18:17 UTC = 02:17, 08:17, 14:17, 20:17 in Kigali
+  workflow_dispatch:           # "Run workflow" button for a manual run
+
+permissions:
+  contents: write              # needed to commit outputs/
+
+concurrency:                   # never two runs at the same time
+  group: hazard-alerts
+  cancel-in-progress: false
+
+jobs:
+  collect-and-alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install
+        run: |
+          pip install requests pandas numpy pyarrow matplotlib folium python-dotenv
+          pip install -e . --no-deps
+
+      - name: Run the pipeline
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+        run: python -m hazard_alerts
+
+      - name: Commit the updated outputs
+        run: |
+          git config user.name "hazard-alerts bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add outputs/
+          git diff --cached --quiet || git commit -m "Hazard events update $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push

@@ -1,0 +1,15 @@
+# Jupyter Book configuration (template layout). Build with:
+#   jupyter-book build . --config docs/_config.yml --toc docs/_toc.yml
+title: hazard-alerts
+author: Hazard-alerts team, AIMS Rwanda
+copyright: "2026"
+only_build_toc_files: true
+execute:
+  execute_notebooks: "off"     # notebooks call live APIs; show saved outputs only
+bibtex_bibfiles:
+  - docs/bibliography.bib
+repository:
+  url: https://github.com/<your-account>/hazard-alerts
+  branch: main
+html:
+  use_repository_button: true

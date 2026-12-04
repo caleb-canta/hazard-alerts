@@ -1,0 +1,18 @@
+# conda env create -f environment.yml   (or update your existing env:
+# conda env update -n bda -f environment.yml)
+name: bda
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - requests
+  - pandas>=2.0
+  - numpy
+  - pyarrow
+  - matplotlib
+  - folium>=0.15
+  - python-dotenv
+  - jupyterlab
+  - ipykernel
+  - pytest
+  - pip

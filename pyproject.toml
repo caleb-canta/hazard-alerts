@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hazard-alerts"
+version = "1.0.0"
+description = "Early warning of natural hazards near Rwanda from the GDACS and USGS feeds"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Hazard-alerts team, AIMS Rwanda (Big Data Analytics with Python)" }]
+dependencies = [
+    "requests>=2.31",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "pyarrow>=14",
+    "matplotlib>=3.7",
+    "folium>=0.15",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+notebooks = ["jupyterlab>=4", "ipykernel"]
+dev = ["pytest>=7", "pre-commit", "ruff"]
+docs = ["jupyter-book>=1.0,<2"]
+
+[project.scripts]
+hazard-alerts = "hazard_alerts.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
