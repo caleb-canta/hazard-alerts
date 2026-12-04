@@ -1,11 +1,11 @@
 {
-  "last_run": "2026-12-04T05:21:34+00:00",
+  "last_run": "2026-12-04T11:30:59+00:00",
   "last_result": {
-    "collected": 68,
+    "collected": 0,
     "stored": 101,
     "alerts": 0,
-    "email": "/Users/mac/Downloads/hazard-alerts/outputs/emails/20261204T052201__Hazard_alerts__Weekly_summary__93_events_near_Rwanda.eml",
+    "email": "sent",
     "first_run": false
   },
-  "last_weekly_summary": "2026-12-04T05:21:34+00:00"
+  "last_weekly_summary": "2026-12-04T11:30:59+00:00"
 }

@@ -45,6 +45,39 @@ def _visible(df: pd.DataFrame) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------------------
+# Background maps
+# ---------------------------------------------------------------------------
+# CARTO (Light/Dark/Voyager) now stamps "API KEY REQUIRED" on tiles requested
+# without a key, so by default we use Esri's tiles, which need no key.
+# With a free CARTO key in .env (CARTO_API_KEY=...) the CARTO styles are used.
+_ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/{}/MapServer/tile/{{z}}/{{y}}/{{x}}"
+_ESRI_ATTR = "Tiles &copy; Esri"
+BASEMAPS = {
+    "Light": (_ESRI.format("Canvas/World_Light_Gray_Base"), _ESRI_ATTR + " — Esri, HERE, Garmin, OpenStreetMap", 16),
+    "Dark": (_ESRI.format("Canvas/World_Dark_Gray_Base"), _ESRI_ATTR + " — Esri, HERE, Garmin, OpenStreetMap", 16),
+    "Streets": (_ESRI.format("World_Street_Map"), _ESRI_ATTR + " — Esri, HERE, Garmin, OpenStreetMap", 19),
+    "Terrain": (_ESRI.format("World_Topo_Map"), _ESRI_ATTR + " — Esri, HERE, Garmin, FAO, NOAA, USGS", 19),
+    "Satellite": (_ESRI.format("World_Imagery"), _ESRI_ATTR + " — Esri, Maxar, Earthstar Geographics", 19),
+}
+_CARTO = {"Light": "light_all", "Dark": "dark_all", "Streets": "rastertiles/voyager"}
+
+
+def add_basemaps(m, first: str = "Light") -> None:
+    """Add the background layers to a folium map; `first` is shown at start."""
+    import os
+    import folium
+    key = os.getenv("CARTO_API_KEY", "").strip()
+    for name in [first] + [n for n in BASEMAPS if n != first]:
+        url, attr, maxz = BASEMAPS[name]
+        if key and name in _CARTO:
+            url = f"https://basemaps.cartocdn.com/{_CARTO[name]}/{{z}}/{{x}}/{{y}}.png?key={key}"
+            attr = "&copy; OpenStreetMap contributors &copy; CARTO"
+            maxz = 20
+        folium.TileLayer(tiles=url, attr=attr, name=name, max_zoom=maxz,
+                         max_native_zoom=maxz).add_to(m)
+
+
+# ---------------------------------------------------------------------------
 # Interactive map (folium)
 # ---------------------------------------------------------------------------
 def _popup_html(r) -> str:
@@ -94,13 +127,7 @@ def interactive_map(df: pd.DataFrame, highlight: set | None = None,
 
     m = folium.Map(location=[config.KIGALI_LAT, config.KIGALI_LON], zoom_start=5,
                    tiles=None, control_scale=True, prefer_canvas=True)
-    folium.TileLayer("CartoDB positron", name="Light").add_to(m)
-    folium.TileLayer("CartoDB dark_matter", name="Dark").add_to(m)
-    folium.TileLayer("OpenStreetMap", name="Streets").add_to(m)
-    folium.TileLayer(
-        tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-        attr="Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics",
-        name="Satellite").add_to(m)
+    add_basemaps(m)
 
     # Kigali and the 1,500 km zone
     zone = folium.FeatureGroup(name=f"{int(config.RADIUS_KM):,} km zone around Kigali", show=True)

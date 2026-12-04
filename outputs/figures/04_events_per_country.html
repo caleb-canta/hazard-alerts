@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_f7dbaf751144f5714e618cafa2ed7af7 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_f7dbaf751144f5714e618cafa2ed7af7" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_f7dbaf751144f5714e618cafa2ed7af7 = L.map(
+                "map_f7dbaf751144f5714e618cafa2ed7af7",
+                {
+                    center: [-1.9441, 30.0619],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 4,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_bdcd39cda15e20b9fe0f1fa8e57c718c = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 16,
+  "maxNativeZoom": 16,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u2014 Esri, HERE, Garmin, OpenStreetMap",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_bdcd39cda15e20b9fe0f1fa8e57c718c.addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            var tile_layer_4eec706d259bd0367a16c41172c50c6b = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 16,
+  "maxNativeZoom": 16,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u2014 Esri, HERE, Garmin, OpenStreetMap",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_4eec706d259bd0367a16c41172c50c6b.addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            var tile_layer_5ea0d1a56d3d153db1c2a4b0e3f55058 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u2014 Esri, HERE, Garmin, OpenStreetMap",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_5ea0d1a56d3d153db1c2a4b0e3f55058.addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            var tile_layer_559503280a597dece7f32498bee5f67d = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u2014 Esri, HERE, Garmin, FAO, NOAA, USGS",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_559503280a597dece7f32498bee5f67d.addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            var tile_layer_4e9a2e107e99536bffea64823e8109f4 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u2014 Esri, Maxar, Earthstar Geographics",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_4e9a2e107e99536bffea64823e8109f4.addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            var circle_marker_d35ec25e79968e43e291f68a8a34ae45 = L.circleMarker(
+                [9.453677990430622, 39.869450239234446],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 65.33514490078261, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_d35ec25e79968e43e291f68a8a34ae45.bindTooltip(
+                `<div>
+                     Ethiopia: 418 events (6 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_12a292c58e7fcecc67a3f3916779a3cb = L.circleMarker(
+                [11.89200807453416, 48.36891739130435],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 42.06573262134856, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_12a292c58e7fcecc67a3f3916779a3cb.bindTooltip(
+                `<div>
+                     Somalia: 161 events (3 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6974d8f139cf77bffc4f73e0a8ab9a0e = L.circleMarker(
+                [-5.476949673202614, 35.12937189542483],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 41.107950630558946, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_6974d8f139cf77bffc4f73e0a8ab9a0e.bindTooltip(
+                `<div>
+                     Tanzania: 153 events (4 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fddb99ed097a8fc2840f348fdec21c0d = L.circleMarker(
+                [-29.153041975308643, 27.120162962962965],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 31.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_fddb99ed097a8fc2840f348fdec21c0d.bindTooltip(
+                `<div>
+                     South Africa: 81 events (4 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_58ae0a9c1335746def2c9007fcd966a2 = L.circleMarker(
+                [-7.952404938271606, -13.297891358024692],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 31.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_58ae0a9c1335746def2c9007fcd966a2.bindTooltip(
+                `<div>
+                     Saint Helena: 81 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_46807a9c050b521e6635fbee11988c22 = L.circleMarker(
+                [33.78916857142857, -5.360574285714286],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 29.099800796022265, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_46807a9c050b521e6635fbee11988c22.bindTooltip(
+                `<div>
+                     Morocco: 70 events (1 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e67fa35aebb25d944546aab0d04ae425 = L.circleMarker(
+                [34.61703965517241, 3.0869637931034486],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 26.847319317591726, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_e67fa35aebb25d944546aab0d04ae425.bindTooltip(
+                `<div>
+                     Algeria: 58 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_07f62b101d42036aafebc963d1319e4b = L.circleMarker(
+                [0.6432258620689655, 31.611274137931034],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 26.847319317591726, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_07f62b101d42036aafebc963d1319e4b.bindTooltip(
+                `<div>
+                     Uganda: 58 events (2 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_37160ff9d2cf387fdadea65006b0ff11 = L.circleMarker(
+                [-21.216910638297872, 46.481914893617024],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 24.56696380120313, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_37160ff9d2cf387fdadea65006b0ff11.bindTooltip(
+                `<div>
+                     Madagascar: 47 events (15 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fe8dc09c0294c1e562f99eea0898a199 = L.circleMarker(
+                [-3.225728888888889, 24.339015555555555],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 24.12461179749811, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_fe8dc09c0294c1e562f99eea0898a199.bindTooltip(
+                `<div>
+                     Democratic Republic of Congo: 45 events (8 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b7c833cc221b71f0ca619106198b5d94 = L.circleMarker(
+                [8.76831, 7.0960875],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 22.973665961010276, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_b7c833cc221b71f0ca619106198b5d94.bindTooltip(
+                `<div>
+                     Nigeria: 40 events (4 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8a5ffda23413ff967041720371f3e933 = L.circleMarker(
+                [-3.7952799999999995, 26.835145],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 22.973665961010276, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_8a5ffda23413ff967041720371f3e933.bindTooltip(
+                `<div>
+                     Democratic Republic of the Congo: 40 events (1 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0d4c6359a659a0d034913d99fc0f80fb = L.circleMarker(
+                [-0.6928416666666667, 37.53780277777778],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 22.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_0d4c6359a659a0d034913d99fc0f80fb.bindTooltip(
+                `<div>
+                     Kenya: 36 events (5 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3eeab59bb2bd22ad0ee8b6dcb65d741d = L.circleMarker(
+                [14.982727272727272, 39.83080606060606],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 21.233687939614086, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_3eeab59bb2bd22ad0ee8b6dcb65d741d.bindTooltip(
+                `<div>
+                     Eritrea: 33 events (1 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cbaf3ee8bcb2e10ff253f4ee85c1ebee = L.circleMarker(
+                [-19.442981818181817, 38.955230303030305],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 21.233687939614086, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_cbaf3ee8bcb2e10ff253f4ee85c1ebee.bindTooltip(
+                `<div>
+                     Mozambique: 33 events (9 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4853553f39f0327bf522e5f53922c5c1 = L.circleMarker(
+                [15.539686206896551, 35.27645862068965],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20.15549442140351, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_4853553f39f0327bf522e5f53922c5c1.bindTooltip(
+                `<div>
+                     Sudan: 29 events (2 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c67bb3f78b1d8252c1a0ea6e8c897620 = L.circleMarker(
+                [-10.650489285714286, 16.360407142857145],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 19.874507866387546, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_c67bb3f78b1d8252c1a0ea6e8c897620.bindTooltip(
+                `<div>
+                     Angola: 28 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a97fba55f7163ab1d3c358f4cbf1de84 = L.circleMarker(
+                [-15.218111111111112, 35.22026666666667],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 19.588457268119896, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_a97fba55f7163ab1d3c358f4cbf1de84.bindTooltip(
+                `<div>
+                     Malawi: 27 events (3 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b8cb92ac42bde2cc8c5f2b4c20cde0c2 = L.circleMarker(
+                [31.724973076923074, 17.56091923076923],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 19.29705854077835, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_b8cb92ac42bde2cc8c5f2b4c20cde0c2.bindTooltip(
+                `<div>
+                     Libya: 26 events (1 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0adcb99c7a0b675c8ede004eb9bbb71b = L.circleMarker(
+                [35.08678, 8.809784],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 19.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_0adcb99c7a0b675c8ede004eb9bbb71b.bindTooltip(
+                `<div>
+                     Tunisia: 25 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2a61fb1b915c8314ecdc6479b55eee9d = L.circleMarker(
+                [-12.884366666666667, 28.114816666666666],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18.696938456699066, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_2a61fb1b915c8314ecdc6479b55eee9d.bindTooltip(
+                `<div>
+                     Zambia: 24 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cc22df0b0111e9de718884aef8256e97 = L.circleMarker(
+                [5.683128571428572, 12.826409523809524],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17.74772708486752, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_cc22df0b0111e9de718884aef8256e97.bindTooltip(
+                `<div>
+                     Cameroon: 21 events (1 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fc0079601b79d1592da9013cd9ff41fb = L.circleMarker(
+                [-19.39282380952381, 32.30016666666667],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17.74772708486752, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_fc0079601b79d1592da9013cd9ff41fb.bindTooltip(
+                `<div>
+                     Zimbabwe: 21 events (3 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_57d8d7aad3d9148ebd0a6b88eb1a3ecf = L.circleMarker(
+                [-21.055052631578945, 62.22915263157895],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17.076696830622023, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_57d8d7aad3d9148ebd0a6b88eb1a3ecf.bindTooltip(
+                `<div>
+                     Mauritius: 19 events (2 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d6bf5d376109543f1d9a41a43a57391f = L.circleMarker(
+                [-2.8795277777777777, 30.26508888888889],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.727922061357855, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_d6bf5d376109543f1d9a41a43a57391f.bindTooltip(
+                `<div>
+                     Burundi: 18 events (3 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c2acca330e3507ea9c148b12a5b022b8 = L.circleMarker(
+                [5.7339875, 19.54370625],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_c2acca330e3507ea9c148b12a5b022b8.bindTooltip(
+                `<div>
+                     Central African Republic: 16 events (1 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_43b2a893c3401d6ea8d1b2147ebed7ef = L.circleMarker(
+                [11.6828625, 43.1662875],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_43b2a893c3401d6ea8d1b2147ebed7ef.bindTooltip(
+                `<div>
+                     Djibouti: 16 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_df1884ef518c7a86839a1768d1b4b7e2 = L.circleMarker(
+                [6.2547375, -0.51683125],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_df1884ef518c7a86839a1768d1b4b7e2.bindTooltip(
+                `<div>
+                     Ghana: 16 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_722d9997782bde6d8b0b1c5284708454 = L.circleMarker(
+                [-1.37794375, 30.13869375],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_722d9997782bde6d8b0b1c5284708454.bindTooltip(
+                `<div>
+                     Rwanda: 16 events (3 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bd6c6e2bd8bebd6e7bafb8fb8cc854e7 = L.circleMarker(
+                [9.87976, -12.135633333333335],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.618950038622252, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_bd6c6e2bd8bebd6e7bafb8fb8cc854e7.bindTooltip(
+                `<div>
+                     Guinea: 15 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7991ac2876f5e22495e33d9cae4f2539 = L.circleMarker(
+                [12.735257142857142, 20.008714285714287],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.224972160321824, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_7991ac2876f5e22495e33d9cae4f2539.bindTooltip(
+                `<div>
+                     Chad: 14 events (2 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1cc6211bb93753e65f354a27a7041f13 = L.circleMarker(
+                [14.427535714285714, -15.670192857142856],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.224972160321824, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_1cc6211bb93753e65f354a27a7041f13.bindTooltip(
+                `<div>
+                     Senegal: 14 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d5c0b234ebafdd613469744f83aec9c0 = L.circleMarker(
+                [-0.4355153846153846, 11.468646153846153],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.816653826391967, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_d5c0b234ebafdd613469744f83aec9c0.bindTooltip(
+                `<div>
+                     Gabon: 13 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a41b156f46429736ab9addb51da18ce8 = L.circleMarker(
+                [-21.559808333333333, 16.952041666666666],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.392304845413264, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_a41b156f46429736ab9addb51da18ce8.bindTooltip(
+                `<div>
+                     Namibia: 12 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_35d019437071e4750f98ff229dd608b7 = L.circleMarker(
+                [28.782172727272727, 32.36173636363637],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.9498743710662, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_35d019437071e4750f98ff229dd608b7.bindTooltip(
+                `<div>
+                     Egypt: 11 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a0b711efba6c420ac8e87f1dde1cdc7b = L.circleMarker(
+                [5.89363, -5.0711200000000005],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.486832980505138, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_a0b711efba6c420ac8e87f1dde1cdc7b.bindTooltip(
+                `<div>
+                     Cote d'Ivoire: 10 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_be28085ff0e5489da827ffdaaf927f97 = L.circleMarker(
+                [-0.9630599999999999, 19.3607],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.486832980505138, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_be28085ff0e5489da827ffdaaf927f97.bindTooltip(
+                `<div>
+                     Republic of Congo: 10 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ba81348ee60d20907ad56af4a4c28702 = L.circleMarker(
+                [-18.980875, 65.9515875],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12.485281374238571, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_ba81348ee60d20907ad56af4a4c28702.bindTooltip(
+                `<div>
+                     Mauritius - Reunion Region: 8 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_46fa29be224eac443d3071da28c77e32 = L.circleMarker(
+                [-15.201171428571428, 43.86797142857143],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.937253933193773, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_46fa29be224eac443d3071da28c77e32.bindTooltip(
+                `<div>
+                     Comoros: 7 events (3 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ca1d12cced86452553826ba507439fa4 = L.circleMarker(
+                [7.408057142857143, 33.523199999999996],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.937253933193773, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_ca1d12cced86452553826ba507439fa4.bindTooltip(
+                `<div>
+                     South Sudan: 7 events (2 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c0f494335d8be0ec3baad2ceac5c0fec = L.circleMarker(
+                [17.484066666666667, -10.50815],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.348469228349533, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_c0f494335d8be0ec3baad2ceac5c0fec.bindTooltip(
+                `<div>
+                     Mauritania: 6 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d066fc58adf2687eabdc03f2714af4e4 = L.circleMarker(
+                [14.968000000000002, 9.510316666666666],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.348469228349533, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_d066fc58adf2687eabdc03f2714af4e4.bindTooltip(
+                `<div>
+                     Niger: 6 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d21dacbf826f117a945890c462f9a7ec = L.circleMarker(
+                [-5.4561399999999995, 50.88758],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.70820393249937, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_d21dacbf826f117a945890c462f9a7ec.bindTooltip(
+                `<div>
+                     Seychelles: 5 events (1 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1dfb5db8093f525754b21b45d7f94769 = L.circleMarker(
+                [7.98104, 2.18646],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.70820393249937, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_1dfb5db8093f525754b21b45d7f94769.bindTooltip(
+                `<div>
+                     Benin: 5 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_95ccbc1ffacaa044036bc20cb9e4be5b = L.circleMarker(
+                [11.864500000000001, -2.7347799999999998],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.70820393249937, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_95ccbc1ffacaa044036bc20cb9e4be5b.bindTooltip(
+                `<div>
+                     Burkina Faso: 5 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cf85f5ed3abd06c2ddd4d2beaf16f5f9 = L.circleMarker(
+                [6.67212, 1.19318],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.70820393249937, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_cf85f5ed3abd06c2ddd4d2beaf16f5f9.bindTooltip(
+                `<div>
+                     Togo: 5 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_66b20fb87aa22a4a1ce83055279748a8 = L.circleMarker(
+                [-21.31025, 24.90075],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_66b20fb87aa22a4a1ce83055279748a8.bindTooltip(
+                `<div>
+                     Botswana: 4 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f47528c3dfe406944b3f025546c763bf = L.circleMarker(
+                [6.328275, -9.777775],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_f47528c3dfe406944b3f025546c763bf.bindTooltip(
+                `<div>
+                     Liberia: 4 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_717f7a54e00d8fd2809e40c019371e00 = L.circleMarker(
+                [-20.6628, 40.112899999999996],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_717f7a54e00d8fd2809e40c019371e00.bindTooltip(
+                `<div>
+                     Mozambique Channel: 4 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ee7ab671b0a4a38edfca0deb13f3f60f = L.circleMarker(
+                [13.5665, -5.99835],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_ee7ab671b0a4a38edfca0deb13f3f60f.bindTooltip(
+                `<div>
+                     Mali: 4 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_979a817c60790ba96785bdefde5efa1c = L.circleMarker(
+                [-13.663450000000001, 42.94325],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_979a817c60790ba96785bdefde5efa1c.bindTooltip(
+                `<div>
+                     Mayotte: 4 events (1 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d41c596f05ab0c73e9546b6fca053855 = L.circleMarker(
+                [8.705, -12.58445],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_d41c596f05ab0c73e9546b6fca053855.bindTooltip(
+                `<div>
+                     Sierra Leone: 4 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cd41be42304ab39d46a4f263b17a6b1d = L.circleMarker(
+                [-19.334999999999997, 50.41306666666667],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.196152422706632, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_cd41be42304ab39d46a4f263b17a6b1d.bindTooltip(
+                `<div>
+                     France: 3 events (1 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f78ae866a7f96981311aaff79e02bb03 = L.circleMarker(
+                [6.039466666666667, -4.485333333333333],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.196152422706632, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_f78ae866a7f96981311aaff79e02bb03.bindTooltip(
+                `<div>
+                     Côte d'Ivoire: 3 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_66c71b909e2e7455d838ca1c766306bf = L.circleMarker(
+                [17.6568, -24.69713333333333],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.196152422706632, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_66c71b909e2e7455d838ca1c766306bf.bindTooltip(
+                `<div>
+                     Cape Verde: 3 events (1 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4912a88944eeb073287d743ee9d7b55a = L.circleMarker(
+                [13.449399999999999, -15.257666666666667],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.196152422706632, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_4912a88944eeb073287d743ee9d7b55a.bindTooltip(
+                `<div>
+                     The Gambia: 3 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_850ae8ddfc08e46e5eae9113e94f73f3 = L.circleMarker(
+                [-5.772966666666666, 147.46073333333334],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.196152422706632, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_850ae8ddfc08e46e5eae9113e94f73f3.bindTooltip(
+                `<div>
+                     Eastern New Guinea Reg., P.N.G.: 3 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d33734d313253a8d87a5450ded796512 = L.circleMarker(
+                [32.516400000000004, 18.25375],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.242640687119286, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_d33734d313253a8d87a5450ded796512.bindTooltip(
+                `<div>
+                     near the coast of Libya: 2 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8f37eb0842446a47600a3e6c3b70df12 = L.circleMarker(
+                [32.3635, 4.36215],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.242640687119286, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_8f37eb0842446a47600a3e6c3b70df12.bindTooltip(
+                `<div>
+                     northern Algeria: 2 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_59dd60f326fe4d70f6c4b743e6a89b19 = L.circleMarker(
+                [1.24895, 7.1821],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.242640687119286, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_59dd60f326fe4d70f6c4b743e6a89b19.bindTooltip(
+                `<div>
+                     São Tomé and Príncipe: 2 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2dfcc03843a54913dee3fd67d0c78ec5 = L.circleMarker(
+                [-1.408, 29.2],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.242640687119286, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_2dfcc03843a54913dee3fd67d0c78ec5.bindTooltip(
+                `<div>
+                     DR Congo: 2 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_49f4efd6977d882231edcb2c662630db = L.circleMarker(
+                [1.2935, 14.4635],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.242640687119286, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_49f4efd6977d882231edcb2c662630db.bindTooltip(
+                `<div>
+                     Equatorial Guinea: 2 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6e87388743dc5e529366bfcef2da1ded = L.circleMarker(
+                [12.17025, -14.8135],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.242640687119286, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_6e87388743dc5e529366bfcef2da1ded.bindTooltip(
+                `<div>
+                     Guinea-Bissau: 2 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4e0d68279596cd99b4d4c84bd387fff8 = L.circleMarker(
+                [14.55385, 39.8614],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.242640687119286, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_4e0d68279596cd99b4d4c84bd387fff8.bindTooltip(
+                `<div>
+                     Eritrea-Ethiopia border region: 2 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5f13d0a24738f67be0995e9999ad299b = L.circleMarker(
+                [-29.7755, 27.052500000000002],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.242640687119286, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_5f13d0a24738f67be0995e9999ad299b.bindTooltip(
+                `<div>
+                     Lesotho: 2 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9b385301d10b7c8b2601793b71ec38be = L.circleMarker(
+                [-3.4853500000000004, 145.6779],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.242640687119286, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_9b385301d10b7c8b2601793b71ec38be.bindTooltip(
+                `<div>
+                     Near N Coast Of New Guinea, Png.: 2 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e6629f747f52fb6b44b1af485e52abc8 = L.circleMarker(
+                [-4.2694, 15.2712],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_e6629f747f52fb6b44b1af485e52abc8.bindTooltip(
+                `<div>
+                     Congo-Brazzaville, Democratic Republic of the Congo: 1 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_978427a85de8e903cd5671961aa2720f = L.circleMarker(
+                [30.0444, 31.2357],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_978427a85de8e903cd5671961aa2720f.bindTooltip(
+                `<div>
+                     Cyprus: 1 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7a6a855e0641cdc34e071bbcaee6d212 = L.circleMarker(
+                [-0.6618, 29.3042],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_7a6a855e0641cdc34e071bbcaee6d212.bindTooltip(
+                `<div>
+                     Congo-Uganda: 1 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7237fba7b9d0ddf87d7845c57c5233a4 = L.circleMarker(
+                [-33.09, 41.87],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_7237fba7b9d0ddf87d7845c57c5233a4.bindTooltip(
+                `<div>
+                     Eswatini: 1 events (1 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_242318867c2db27a53013b6f97028b3c = L.circleMarker(
+                [-32.41, 56.82],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_242318867c2db27a53013b6f97028b3c.bindTooltip(
+                `<div>
+                     La Reunion: 1 events (1 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a99fa8a43ea40b2386642c1f78fcefb4 = L.circleMarker(
+                [-1.5328, 39.5503],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_a99fa8a43ea40b2386642c1f78fcefb4.bindTooltip(
+                `<div>
+                     Mongolia: 1 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0e7ea59593b04c19fc4ed29400df7211 = L.circleMarker(
+                [30.0444, 31.2357],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_0e7ea59593b04c19fc4ed29400df7211.bindTooltip(
+                `<div>
+                     Israel: 1 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_11a271cd254b89b5c81be0ee9d40717f = L.circleMarker(
+                [29.3882, 34.7211],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_11a271cd254b89b5c81be0ee9d40717f.bindTooltip(
+                `<div>
+                     Jordan: 1 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4e8d67e83330d5ed0651ce9a187be020 = L.circleMarker(
+                [16.5214, -16.2742],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_4e8d67e83330d5ed0651ce9a187be020.bindTooltip(
+                `<div>
+                     Pakistan: 1 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_06419e9dfcebe759503cfee5820eee25 = L.circleMarker(
+                [35.4509, -5.4525],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_06419e9dfcebe759503cfee5820eee25.bindTooltip(
+                `<div>
+                     Spain: 1 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_483f30d19be8afcadd902bf47a8b140f = L.circleMarker(
+                [30.0444, 31.2357],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_483f30d19be8afcadd902bf47a8b140f.bindTooltip(
+                `<div>
+                     Syria: 1 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6e361e5911d18fa909d16b84957f7fb7 = L.circleMarker(
+                [15.8649, -5.9488],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_6e361e5911d18fa909d16b84957f7fb7.bindTooltip(
+                `<div>
+                     Western Sahara: 1 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_50bfb0f00a553768f18ff10ad893ff8e = L.circleMarker(
+                [-37.3729, 30.9884],
+                {"bubblingMouseEvents": true, "color": "#1565c0", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1565c0", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.0, "stroke": true, "weight": 1}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+        
+    
+            circle_marker_50bfb0f00a553768f18ff10ad893ff8e.bindTooltip(
+                `<div>
+                     off the coast of South Africa: 1 events (0 orange/red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var layer_control_f95512e596ce1d910ec379d6c22eed3c_layers = {
+                base_layers : {
+                    "Light" : tile_layer_bdcd39cda15e20b9fe0f1fa8e57c718c,
+                    "Dark" : tile_layer_4eec706d259bd0367a16c41172c50c6b,
+                    "Streets" : tile_layer_5ea0d1a56d3d153db1c2a4b0e3f55058,
+                    "Terrain" : tile_layer_559503280a597dece7f32498bee5f67d,
+                    "Satellite" : tile_layer_4e9a2e107e99536bffea64823e8109f4,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_f95512e596ce1d910ec379d6c22eed3c = L.control.layers(
+                layer_control_f95512e596ce1d910ec379d6c22eed3c_layers.base_layers,
+                layer_control_f95512e596ce1d910ec379d6c22eed3c_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_f7dbaf751144f5714e618cafa2ed7af7);
+
+        
+</script>
+</html>
